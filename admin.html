@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="ml">
+<head>
+  <meta charset="UTF-8">
+  <title>Lower Third Admin</title>
+  <style>
+    body {
+      background: #111;
+      color: white;
+      font-family: sans-serif;
+      max-width: 600px;
+      margin: auto;
+      padding: 20px;
+    }
+    textarea, button {
+      width: 100%;
+      font-size: 16px;
+      margin-top: 10px;
+    }
+    textarea {
+      height: 150px;
+      padding: 10px;
+    }
+    button {
+      padding: 10px;
+      font-weight: bold;
+      background: #cc0000;
+      color: white;
+      border: none;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <h2>🎬 ലൊവേര്‍ തര്‍ഡ് അഡ്മിന്‍ പാനല്‍</h2>
+  <textarea id="lowerText" placeholder="താഴത്തെ രേഖയുടെ ടെക്സ്റ്റ് നൽകൂ..."></textarea>
+  <button id="submitBtn">📝 അപ്‌ഡേറ്റ് ചെയ്യൂ</button>
+  <div id="status"></div>
+
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-app.js";
+    import { getDatabase, ref, set } from "https://www.gstatic.com/firebasejs/11.9.1/firebase-database.js";
+
+    const firebaseConfig = {
+      apiKey: "AIzaSyCPVsX1ISH7Nw1mXGVjJxKzhPcl2jPb2Hg",
+      authDomain: "obs-overlay-d7a63.firebaseapp.com",
+      projectId: "obs-overlay-d7a63",
+      storageBucket: "obs-overlay-d7a63.appspot.com",
+      messagingSenderId: "622173933066",
+      appId: "1:622173933066:web:6f22a009119ec034f599f3",
+      databaseURL: "https://obs-overlay-d7a63-default-rtdb.asia-southeast1.firebasedatabase.app"
+    };
+
+    const app = initializeApp(firebaseConfig);
+    const db = getDatabase(app);
+    const textRef = ref(db, "lowerthird");
+
+    function updateLower() {
+      const txt = document.getElementById('lowerText').value.trim();
+      const status = document.getElementById('status');
+
+      if (!txt) {
+        status.textContent = '❗ടെക്സ്റ്റ് നൽകേണ്ടതാണ്.';
+        return;
+      }
+
+      set(textRef, txt)
+        .then(() => {
+          status.textContent = '✅ അപ്‌ഡേറ്റ് ചെയ്തു!';
+        })
+        .catch(err => {
+          status.textContent = '❌ പിശക്: ' + err.message;
+        });
+    }
+
+    document.getElementById('submitBtn').addEventListener('click', updateLower);
+  </script>
+</body>
+</html>
